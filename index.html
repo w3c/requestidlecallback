@@ -480,9 +480,9 @@ callback IdleRequestCallback = undefined (IdleDeadline deadline);
             <li>[=Invoke=] <var>callback</var> with « <var>deadlineArg</var> » and "`report`".</li>
             <li>If <var>window</var>'s <a>list of runnable idle callbacks</a>
             is not empty, <a>queue a task</a> which performs the steps in the
-            <a>invoke idle callbacks algorithm</a> with <var>getDeadline</var>
-            and <var>window</var> as a parameters and return from this
-            algorithm</li>
+            <a>invoke idle callbacks algorithm</a> with <var>window</var>
+            and <var>getDeadline</var> as arguments and return from this
+            algorithm.</li>
           </ol>
         </li>
       </ol>
