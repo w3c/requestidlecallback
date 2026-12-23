@@ -122,6 +122,8 @@ function refinePi(deadline) {
   requestId = window.requestIdleCallback(refinePi);
 }
 function start() {
+  if (requestId)
+    return;
   requestId = window.requestIdleCallback(refinePi);
 }
 function stop() {
