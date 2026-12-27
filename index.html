@@ -389,8 +389,7 @@ callback IdleRequestCallback = undefined (IdleDeadline deadline);
     <section data-dfn-for="IdleDeadline">
       <h2>The <dfn>IdleDeadline</dfn> interface</h2>
       <p>Each {{IdleDeadline}} has an associated <dfn>get deadline time</dfn> algorithm, which
-      returns a {{DOMHighResTimeStamp}} representing the absolute time in
-      milliseconds of the deadline. The deadline is initially set to return zero.
+      returns a <a data-cite="!HR-TIME#dfn-moment">coarsened moment</a> on the <a data-cite="!HR-TIME#dfn-monotonic-clock">monotonic clock</a>.
       <p>When the <dfn>timeRemaining()</dfn> method is invoked on
       an <a>IdleDeadline</a> object it MUST return the remaining duration before
       the deadline expires as a {{DOMHighResTimeStamp}}, which SHOULD be
@@ -401,9 +400,9 @@ callback IdleRequestCallback = undefined (IdleDeadline deadline);
         <li>Let <var>now</var> be the
         <a data-cite="!HR-TIME#dfn-coarsened-shared-current-time">coarsened shared current time</a> given
         [=this=]'s [=relevant settings object=]'s [=environment settings object/cross-origin isolated capability=].</li>
-        <li>Let <var>deadline</var> be the result of calling {{IdleDeadline}}'s <a>get deadline time</a> algorithm.</li>
-        <li>Let <var>timeRemaining</var> be <var>deadline</var> -
-        <var>now</var>.</li>
+        <li>Let <var>deadline</var> be the result of calling [=this=]'s <a>get deadline time</a> algorithm.</li>
+        <li>Let <var>timeRemaining</var> be the number of milliseconds in the
+        <a data-cite="!HR-TIME#dfn-duration-from">duration from</a> <var>now</var> to <var>deadline</var>.</li>
         <li>If <var>timeRemaining</var> is negative, set it to 0.</li>
         <li>Return <var>timeRemaining</var>.</li>
       </ol>
@@ -422,7 +421,7 @@ callback IdleRequestCallback = undefined (IdleDeadline deadline);
     <section>
       <h2>Start an idle period algorithm</h2>
       <p>To <dfn class="export">start an idle period</dfn> given {{Window}} <var>window</var> and
-      <var>getDeadline</var>, an algorithm that returns a {{DOMHighResTimeStamp}}: [[HR-TIME]]
+      <var>getDeadline</var>, an algorithm that returns a <a data-cite="!HR-TIME#dfn-moment">coarsened moment</a> on the <a data-cite="!HR-TIME#dfn-monotonic-clock">monotonic clock</a>: [[HR-TIME]]
 
       <p class="note">The algorithm is called
       by the <a data-cite="html#event-loop-processing-model">event loop processing model</a>
@@ -463,7 +462,7 @@ callback IdleRequestCallback = undefined (IdleDeadline deadline);
     <section>
       <h2>Invoke idle callbacks algorithm</h2>
       <p>To <dfn>invoke idle callbacks algorithm</dfn> given {{Window}} <var>window</var> and
-      <var>getDeadline</var>, an algorithm returning a {{DOMHighResTimeStamp}}: [[HR-TIME]].</p>
+      <var>getDeadline</var>, an algorithm returning a <a data-cite="!HR-TIME#dfn-moment">coarsened moment</a> on the <a data-cite="!HR-TIME#dfn-monotonic-clock">monotonic clock</a>: [[HR-TIME]].</p>
       <ol>
         <li>If the user-agent believes it should end the idle period early due
         to newly scheduled high-priority work, return from the algorithm.
