@@ -80,7 +80,7 @@
     addition, the user agent isn't able to provide the callback with any
     information about how long it can continue to execute without delaying
     time-critical operations and causing jank or other user-perceptible delays.
-    As a result, the easiest way forward is for the author is to simply call
+    As a result, the easiest way forward is for the author to simply call
     {{WindowOrWorkerGlobalScope/setTimeout()}} with a very small value, and then execute the minimum possible
     chunk of work in the resulting callback and reschedule additional work with
     another call to {{WindowOrWorkerGlobalScope/setTimeout()}}. This is less than optimal because there is
